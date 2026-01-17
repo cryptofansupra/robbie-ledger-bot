@@ -22,7 +22,8 @@ function helpEmbed() {
 function entryEmbed(entry) {
   const amountStr = formatIntToDecimal(BigInt(entry.amountInt), entry.decimals);
   const status = entry.status || "ACTIVE";
-  return new EmbedBuilder()
+
+  const embed = new EmbedBuilder()
     .setTitle(`Ledger Entry #${entry.entryId} ${status === "VOID" ? "(VOID)" : ""}`)
     .addFields(
       { name: "Type", value: entry.type, inline: true },
@@ -35,7 +36,19 @@ function entryEmbed(entry) {
       { name: "Tx", value: entry.explorerUrl ? `[View](${entry.explorerUrl})` : (entry.txhash || "-"), inline: false },
     )
     .setFooter({ text: `CreatedBy: ${entry.createdBy?.tag || "unknown"}` });
+
+  // ✅ VOID details (transparency)
+  if (status === "VOID") {
+    embed.addFields(
+      { name: "Void reason", value: entry.voidReason || "-", inline: false },
+      { name: "Voided by", value: entry.voidedBy?.tag || entry.voidedBy?.userId || "-", inline: true },
+      { name: "Voided at", value: entry.voidedAt?.toDate ? `<t:${Math.floor(entry.voidedAt.toDate().getTime() / 1000)}:f>` : "-", inline: true },
+    );
+  }
+
+  return embed;
 }
+
 
 function previewAddEmbed(draft, tokenDecimals, resolvedTo, resolvedFrom) {
   const amountStr = formatIntToDecimal(BigInt(draft.amountInt), tokenDecimals);

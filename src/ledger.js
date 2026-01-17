@@ -124,7 +124,6 @@ function startDateFromPeriod(period) {
 
 async function queryEntries({ type, token, period, pageSize, cursorCreatedAt }) {
   let q = db().collection("ledger_entries")
-    .where("status", "==", "ACTIVE")
     .orderBy("createdAt", "desc");
 
   if (type) q = q.where("type", "==", type);

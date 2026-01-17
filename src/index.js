@@ -76,7 +76,8 @@ async function renderDashboard({ interaction, type, sessionId, userId, token, pe
     const amt = formatIntToDecimal(BigInt(e.amountInt), tcfg.decimals);
     const id = `#${e.entryId}`;
     const tx = e.explorerUrl ? `[tx](${e.explorerUrl})` : "";
-    return `**${id}** • ${amt} ${e.token} • ${e.reason || ""} • ${tx}`.trim();
+    const status = e.status === "VOID" ? `🚫 VOID (${e.voidReason || "—"}) • ` : "";
+    return `**${id}** • ${status}${amt} ${e.token} • ${e.reason || ""} • ${tx}`.trim();
   });
 
   const summary = [
