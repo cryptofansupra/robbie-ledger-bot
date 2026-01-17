@@ -151,9 +151,10 @@ client.on("interactionCreate", async (interaction) => {
         }
 
         if (sub === "add") {
-          if (!isAdminMember(interaction.member)) {
-            return interaction.reply({ ephemeral: true, content: "Admin only." });
+          if (!isAdminMember(interaction)) {
+            return interaction.reply({ content: "⛔ Admin only.", ephemeral: true });
           }
+          
 
           const type = interaction.options.getString("type");
           const token = interaction.options.getString("token").trim().toUpperCase();
@@ -214,9 +215,10 @@ client.on("interactionCreate", async (interaction) => {
         }
 
         if (sub === "void") {
-          if (!isAdminMember(interaction.member)) {
-            return interaction.reply({ ephemeral: true, content: "Admin only." });
+          if (!isAdminMember(interaction)) {
+            return interaction.reply({ content: "⛔ Admin only.", ephemeral: true });
           }
+          
           const id = interaction.options.getInteger("id");
           const reason = interaction.options.getString("reason");
 

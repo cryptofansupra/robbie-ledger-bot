@@ -1,5 +1,7 @@
 const { db } = require("./firebase");
 const admin = require("firebase-admin");
+const { isAdmin } = require("./permissions");
+
 
 function nowTs() {
   return admin.firestore.FieldValue.serverTimestamp();
